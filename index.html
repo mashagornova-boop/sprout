@@ -4,39 +4,31 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Sprout - SDG Learning Game</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles/main.css">
-  <script type="module" src="js/data.js"></script>
-  <script type="module" src="js/app.js"></script>
+  <link href="styles/main.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Supabase v2 CDN -->
+  <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
 </head>
 <body>
   <div id="app">
-    <!-- Header -->
-    <header class="topbar">
+    <div class="topbar">
       <div class="logo">🌿 Sprout</div>
-      <div class="user-stats">
-        <div class="stat-badge streak">
-            <span class="icon">🔥</span>
-            <span id="streak-count">7</span>
-        </div>
-        <div class="stat-badge xp">
-            <span class="icon">⭐</span>
-            <span id="xp-count">620</span>
-        </div>
+      <div class="header-actions">
+        <button id="theme-toggle" class="icon-btn" aria-label="Toggle theme">🌙</button>
       </div>
-    </header>
-
-    <!-- Main Content Area -->
-    <main id="main-view" class="view-container">
-        <!-- Rendered dynamically by app.js -->
-    </main>
-
-    <!-- Bottom Navigation -->
+    </div>
+    <div class="top-stats">
+      <div class="stat-badge streak">🔥 <span id="streak-count">0</span></div>
+      <div class="stat-badge xp">⭐ <span id="xp-count">0</span></div>
+    </div>
+    
+    <div id="main-view" class="view-container">
+      <!-- Dynamic View Content -->
+    </div>
+    
     <nav class="bottom-nav">
       <button class="nav-item active" data-target="dashboard">
-        <span class="icon">🏠</span>
+        <span class="icon">🏡</span>
         <span class="label">Home</span>
       </button>
       <button class="nav-item" data-target="leaderboard">
@@ -49,5 +41,6 @@
       </button>
     </nav>
   </div>
+  <script type="module" src="js/app.js"></script>
 </body>
 </html>
